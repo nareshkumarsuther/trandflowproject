@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendFlow Admin Panel (Deploy)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* Color Scheme */
+:root {
+    --white: #ffffff;      /* 50% */
+    --yellow: #fbbf24;     /* 35% */
+    --red: #ef4444;        /* 10% */
+    --brown: #92400e;      /* 5% */
+    --text: #1f2937;
+    --border: #e5e7eb;
+    --bg-light: #f9fafb;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--white);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Login Page */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--yellow) 0%, #fcd34d 100%);
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 28px;
+    color: var(--brown);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.login-header p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Forms */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.error-msg {
+    background-color: #fee2e2;
+    color: var(--red);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: none;
+}
+
+.error-msg.show {
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--yellow);
+    color: var(--brown);
+    border: 2px solid var(--yellow);
+}
+
+.btn-primary:hover {
+    background-color: #fcd34d;
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-red {
+    background-color: var(--red);
+    color: var(--white);
+    border: 2px solid var(--red);
+}
+
+.btn-red:hover {
+    background-color: #dc2626;
+}
+
+.btn-gray {
+    background-color: #f3f4f6;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.btn-gray:hover {
+    background-color: var(--bg-light);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Dashboard */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-light);
+}
+
+.header {
+    background-color: var(--white);
+    border-bottom: 2px solid var(--yellow);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header h1 {
+    font-size: 22px;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-email {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.form-section,
+.list-section {
+    background: var(--white);
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.form-section h2,
+.list-section h2 {
+    font-size: 18px;
+    color: var(--brown);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--yellow);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.form-actions .btn {
+    flex: 1;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.content-table thead {
+    background-color: var(--yellow);
+    color: var(--brown);
+    font-weight: 600;
+}
+
+.content-table th {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+}
+
+.content-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.content-table tbody tr:hover {
+    background-color: #fef3c7;
+}
+
+.status-active {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .form-section,
+    .list-section {
+        padding: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .content-table {
+        font-size: 12px;
+    }
+
+    .content-table th,
+    .content-table td {
+        padding: 10px 12px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Login Container -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-chart-line"></i> TrendFlow Admin</h1>
+                <p>Content Management Dashboard</p>
+            </div>
+            
+            <form id="loginForm" class="form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="admin@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                
+                <div id="loginError" class="error-msg"></div>
+                
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardContainer" class="dashboard" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-chart-line"></i> TrendFlow Admin</h1>
+            </div>
+            <div class="header-right">
+                <span id="userEmail" class="user-email"></span>
+                <button id="logoutBtn" class="btn btn-red">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Add Content Form -->
+            <section class="form-section">
+                <h2>Add/Edit Content</h2>
+                <form id="contentForm" class="form">
+                    <input type="hidden" id="contentId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Title *</label>
+                            <input type="text" id="title" placeholder="Content title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" placeholder="e.g., Music">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="audioName">Audio Name</label>
+                            <input type="text" id="audioName" placeholder="e.g., song.mp3">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="3" placeholder="Content description"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Content</button>
+                        <button type="button" class="btn btn-gray" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Content List -->
+            <section class="list-section">
+                <h2>Content List</h2>
+                <div class="table-wrapper">
+                    <table class="content-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Audio</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contentTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+    // Firebase configuration (replace with your values)
+    const firebaseConfig = {
+        apiKey: "AIzaSyAZyL8UyNVCeIrfZDygUYVFShwKlAKnnWo",
+        authDomain: "trandflow-f695f.firebaseapp.com",
+        projectId: "trandflow-f695f",
+        storageBucket: "trandflow-f695f.appspot.com",
+        messagingSenderId: "405552072574",
+        appId: "1:405552072574:web:e43b8753e14f4b3b0fd52f",
+        measurementId: "G-X3BHBT9S68"
+    };
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { 
+        getAuth, 
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged,
+        createUserWithEmailAndPassword
+    } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import {
+        getFirestore,
+        collection,
+        addDoc,
+        updateDoc,
+        deleteDoc,
+        doc,
+        onSnapshot,
+        query,
+        orderBy,
+        serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // DOM Elements
+    const loginContainer = document.getElementById('loginContainer');
+    const dashboardContainer = document.getElementById('dashboardContainer');
+    const loginForm = document.getElementById('loginForm');
+    const contentForm = document.getElementById('contentForm');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const userEmail = document.getElementById('userEmail');
+    const loginError = document.getElementById('loginError');
+    const contentTableBody = document.getElementById('contentTableBody');
+
+    // Form inputs
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const contentIdInput = document.getElementById('contentId');
+    const titleInput = document.getElementById('title');
+    const categoryInput = document.getElementById('category');
+    const descriptionInput = document.getElementById('description');
+    const audioNameInput = document.getElementById('audioName');
+    const statusInput = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+
+    // State
+    let contents = [];
+    let isEditing = false;
+    let unsubscribe = null;
+
+    // Initialize
+    function init() {
+        loginForm.addEventListener('submit', handleLogin);
+        contentForm.addEventListener('submit', handleSaveContent);
+        logoutBtn.addEventListener('click', handleLogout);
+        cancelBtn.addEventListener('click', resetForm);
+        
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                userEmail.textContent = user.email;
+                showDashboard();
+                loadContents();
+            } else {
+                showLogin();
+            }
+        });
+    }
+
+    // LOGIN
+    async function handleLogin(e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        
+        loginError.classList.remove('show');
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Signing in...';
+        
+        try {
+            // Try login first
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (err) {
+                // If user doesn't exist, create account
+                if (err.code === 'auth/user-not-found') {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                } else {
+                    throw err;
+                }
+            }
+            
+            emailInput.value = '';
+            passwordInput.value = '';
+        } catch (error) {
+            showError(loginError, getErrorMessage(error.code));
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }
+
+    async function handleLogout() {
+        try {
+            await signOut(auth);
+            resetForm();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+    }
+
+    // CONTENT
+    function loadContents() {
+        if (unsubscribe) unsubscribe();
+        
+        const q = query(collection(db, 'contents'), orderBy('createdAt', 'desc'));
+        unsubscribe = onSnapshot(q, (snapshot) => {
+            contents = [];
+            snapshot.forEach(doc => {
+                contents.push({ id: doc.id, ...doc.data() });
+            });
+            renderTable();
+        });
+    }
+
+    async function handleSaveContent(e) {
+        e.preventDefault();
+        
+        const data = {
+            title: titleInput.value.trim(),
+            category: categoryInput.value.trim(),
+            description: descriptionInput.value.trim(),
+            audioName: audioNameInput.value.trim(),
+            status: statusInput.value,
+            updatedAt: serverTimestamp()
+        };
+        
+        if (!data.title) {
+            alert('Title is required');
+            return;
+        }
+        
+        submitBtn.disabled = true;
+        
+        try {
+            if (isEditing) {
+                await updateDoc(doc(db, 'contents', contentIdInput.value), data);
+            } else {
+                data.createdAt = serverTimestamp();
+                await addDoc(collection(db, 'contents'), data);
+            }
+            resetForm();
+        } catch (error) {
+            alert('Error saving content: ' + error.message);
+        } finally {
+            submitBtn.disabled = false;
+        }
+    }
+
+    function renderTable() {
+        if (contents.length === 0) {
+            contentTableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px;">No content yet</td></tr>';
+            return;
+        }
+        
+        contentTableBody.innerHTML = contents.map(item => `
+            <tr>
+                <td><strong>${item.title}</strong></td>
+                <td>${item.category || '-'}</td>
+                <td>${item.audioName || '-'}</td>
+                <td><span class="status-${item.status}">${item.status}</span></td>
+                <td>${formatDate(item.createdAt)}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-sm btn-primary" onclick="editContent('${item.id}')">Edit</button>
+                        <button class="btn btn-sm btn-red" onclick="deleteContent('${item.id}')">Delete</button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function editContent(id) {
+        const item = contents.find(x => x.id === id);
+        if (!item) return;
+        
+        contentIdInput.value = id;
+        titleInput.value = item.title;
+        categoryInput.value = item.category || '';
+        descriptionInput.value = item.description || '';
+        audioNameInput.value = item.audioName || '';
+        statusInput.value = item.status;
+        
+        isEditing = true;
+        submitBtn.textContent = 'Update Content';
+        contentForm.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function deleteContent(id) {
+        if (!confirm('Delete this content?')) return;
+        
+        try {
+            await deleteDoc(doc(db, 'contents', id));
+        } catch (error) {
+            alert('Error deleting: ' + error.message);
+        }
+    }
+
+    function resetForm() {
+        contentForm.reset();
+        contentIdInput.value = '';
+        isEditing = false;
+        submitBtn.textContent = 'Add Content';
+    }
+
+    // UI HELPERS
+    function showLogin() {
+        loginContainer.style.display = 'flex';
+        dashboardContainer.style.display = 'none';
+    }
+
+    function showDashboard() {
+        loginContainer.style.display = 'none';
+        dashboardContainer.style.display = 'flex';
+    }
+
+    function showError(element, message) {
+        element.textContent = message;
+        element.classList.add('show');
+        setTimeout(() => element.classList.remove('show'), 4000);
+    }
+
+    function formatDate(timestamp) {
+        if (!timestamp) return 'N/A';
+        const date = timestamp.toDate?.() || new Date(timestamp);
+        return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getErrorMessage(code) {
+        const messages = {
+            'auth/invalid-credential': 'Invalid email or password',
+            'auth/wrong-password': 'Invalid password',
+            'auth/user-not-found': 'User not found',
+            'auth/email-already-in-use': 'Email already registered',
+            'auth/weak-password': 'Password too weak',
+            'auth/invalid-email': 'Invalid email'
+        };
+        return messages[code] || 'Authentication failed';
+    }
+
+    // Expose edit/delete for inline onclick handlers
+    window.editContent = editContent;
+    window.deleteContent = deleteContent;
+
+    // Start
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
